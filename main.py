@@ -40,6 +40,11 @@ def output_path() -> str:
 
 
 def main() -> int:
+    # Defense in depth for the sealed gate: the entry must be 1-60 chars
+    # of non-blank UTF-8 text. Refuse to write anything that fails it.
+    if not 1 <= len(BOSS_NAME) <= 60 or not BOSS_NAME.strip():
+        print("entry fails the 1-60 char gate", file=sys.stderr)
+        return 1
     path = output_path()
     # Write straight to the destination path (never through a temp file),
     # so the file is readable by the grader as soon as it exists.
